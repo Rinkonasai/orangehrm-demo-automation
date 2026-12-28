@@ -4,6 +4,12 @@ node_modules/
 /test-results/
 /playwright-report/
 /blob-report/
+
+# Allure
+/allure-results/
+/allure-report/
+
+# Playwright sign-in and cache
 /playwright/.cache/
 /playwright/.auth/
 

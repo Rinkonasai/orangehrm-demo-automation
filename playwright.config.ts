@@ -11,6 +11,8 @@ if (existsSync(envFile)) process.loadEnvFile(envFile);
  */
 export default defineConfig({
     testDir: './src/tests',
+    /* Runs once before all the tests */
+    globalSetup: './src/config/clearAllureResults.ts',
     /* Run tests in files in parallel */
     fullyParallel: false,
     /* Fail the build on CI if you accidentally left test.only in the source code. */
@@ -20,7 +22,19 @@ export default defineConfig({
     /* Opt out of parallel tests on CI. */
     workers: 1,
     /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-    reporter: 'html',
+    reporter: [
+        ['list'],
+        [
+            'allure-playwright',
+            {
+                /* Show only our own test.step() steps, not every Playwright call inside them. */
+                detail: false,
+                /* Without this, test.slow() shows up as a step called "slow: undefined". */
+                reportAnnotations: false,
+                environmentInfo: { Site: 'https://opensource-demo.orangehrmlive.com', Browser: 'Chromium' },
+            },
+        ],
+    ],
     /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
     use: {
         /* Base URL to use in actions like `await page.goto('')`. */

@@ -1,6 +1,6 @@
 # OrangeHRM UI Test Automation
 
-End-to-end UI tests for the [OrangeHRM open source demo](https://opensource-demo.orangehrmlive.com), an HR management system, built with **Playwright** and **TypeScript**.
+End-to-end UI tests for the [OrangeHRM open source demo](https://opensource-demo.orangehrmlive.com), an HR management system, built with **Playwright** and **TypeScript**, with **Allure 3** reports.
 
 The tests are based on a written [test plan](docs/test-plan.md): **58 test cases** covering **18 user stories** in **8 modules**.
 
@@ -11,6 +11,7 @@ The tests are based on a written [test plan](docs/test-plan.md): **58 test cases
 - **Automatic cleanup:** the fixtures delete the records a test created, even when the test fails.
 - **Organised by user story:** each test file matches one user story in the test plan.
 - **User-facing locators first:** roles and labels where the site supports them, CSS only where it doesn't. No test IDs.
+- **Allure 3 report:** results grouped by module and user story, with the steps of every test.
 - **No hardcoded credentials:** the Admin login comes from a `.env` file.
 
 ## Test coverage
@@ -29,7 +30,7 @@ The tests are based on a written [test plan](docs/test-plan.md): **58 test cases
 
 ## Getting started
 
-You need [Node.js](https://nodejs.org) 22 or later.
+You need [Node.js](https://nodejs.org) 22.18 or later.
 
 1. Clone this repository and open its folder.
 
@@ -57,7 +58,8 @@ You need [Node.js](https://nodejs.org) 22 or later.
 | `npm run test:failed` | Reruns only the tests that failed last time |
 | `npm run test:headed` | Shows the browser while testing |
 | `npm run test:ui` | Opens Playwright's interactive mode |
-| `npm run report` | Opens the HTML report of the last run |
+| `npm run allure:generate` | Builds the Allure report from the last run |
+| `npm run allure:open` | Opens the Allure report |
 | `npm run typecheck` | Checks the TypeScript code |
 
 To run only part of the tests:
@@ -70,7 +72,18 @@ To run only part of the tests:
 
 ### When a test fails
 
-Every test is split into named steps with `test.step()`, so the report shows exactly which step failed. Playwright saves a screenshot and a trace of the failed test. Open the report with `npm run report` and click the test to see both. The trace replays the test step by step, with the page, the network requests and the console at each step.
+Every test is split into named steps with `test.step()`, so the report shows exactly which step failed. Playwright saves a screenshot and a trace of the failed test. Build and open the [Allure report](#allure-report), then click the test to see both. The trace replays the test step by step, with the page, the network requests and the console at each step.
+
+### Allure report
+
+After a test run, build the report and open it:
+
+```bash
+npm run allure:generate
+npm run allure:open
+```
+
+The report shows the tests by module and user story, with their steps and tags, and the screenshot and trace of each failed test. It is one file, `allure-report/index.html`, so it also opens with a double-click. Each test run replaces the results of the run before it.
 
 ### Tags
 
@@ -89,11 +102,12 @@ Every test has the same tags as in the test plan:
 ├── docs/test-plan.md       Test plan: scope, user stories and test cases
 ├── src/
 │   ├── components/         Parts shared by many screens (side menu, form field, dialogs)
-│   ├── config/             Reads the credentials from .env
+│   ├── config/             Reads the credentials, clears old Allure results
 │   ├── fixtures/           Logged-in page, employees and candidates, with cleanup
 │   ├── pages/              Page objects, one class per screen
 │   └── tests/              One folder per module, one file per user story
 ├── .env.example            Template for the .env file
+├── allurerc.mjs            Allure report settings
 └── playwright.config.ts    Playwright settings
 ```
 
@@ -132,9 +146,9 @@ The demo is public, so other people use the same site and data at the same time.
 
 ## Continuous integration
 
-The [GitHub Actions workflow](.github/workflows/playwright.yml) runs on every push and pull request to `main` or `master`. It checks the types first, then runs the tests and saves the HTML report. It needs two repository secrets: `ADMIN_USERNAME` and `ADMIN_PASSWORD`.
+The [GitHub Actions workflow](.github/workflows/playwright.yml) runs on every push and pull request to `main` or `master`. It checks the types first, then runs the tests and saves the Allure report. Download `allure-report` under **Artifacts** on the page of the run. It needs two repository secrets: `ADMIN_USERNAME` and `ADMIN_PASSWORD`.
 
 ## Next steps
 
-- API tests
+- API tests, in a separate project
 - Smoke tests in a second browser
