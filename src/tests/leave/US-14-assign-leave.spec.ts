@@ -1,16 +1,16 @@
 import { test, expect } from '../../fixtures';
 import { AddEntitlementPage } from '../../pages/AddEntitlementPage';
 import { AssignLeavePage } from '../../pages/AssignLeavePage';
+import { getLeaveData } from '../../utils/leaveDate';
 
 test.slow();
 
 test('TC01-LEAVE-01_Assign leave with enough balance', { tag: ['@smoke', '@regression'] }, async ({ adminPage, employee }) => {
     const addEntitlementPage = new AddEntitlementPage(adminPage);
     const assignLeavePage = new AssignLeavePage(adminPage);
+
     const nextYear = new Date().getFullYear() + 1;
-    const leaveDay = new Date(nextYear, 2, 1);
-    while (leaveDay.getDay() !== 3) leaveDay.setDate(leaveDay.getDate() + 1);
-    const leaveDate = `${nextYear}-0${leaveDay.getDate()}-03`;
+    const leaveDate = getLeaveData(nextYear);
 
     await test.step('1. Give the employee 10 days of leave', async () => {
         await addEntitlementPage.goto();
@@ -26,7 +26,7 @@ test('TC01-LEAVE-01_Assign leave with enough balance', { tag: ['@smoke', '@regre
         await assignLeavePage.goto();
     });
 
-    await test.step('4. Fill in the leave details', async () => {
+    await test.step(`4. Fill in the leave details for ${leaveDate}`, async () => {
         await assignLeavePage.fillLeave(employee.firstName, 'CAN - Vacation', leaveDate, leaveDate);
     });
 
@@ -46,15 +46,13 @@ test('TC01-LEAVE-01_Assign leave with enough balance', { tag: ['@smoke', '@regre
 test('TC02-LEAVE-02_Assign leave without enough balance', { tag: ['@regression', '@negative'] }, async ({ adminPage, employee }) => {
     const assignLeavePage = new AssignLeavePage(adminPage);
     const nextYear = new Date().getFullYear() + 1;
-    const leaveDay = new Date(nextYear, 2, 1);
-    while (leaveDay.getDay() !== 3) leaveDay.setDate(leaveDay.getDate() + 1);
-    const leaveDate = `${nextYear}-0${leaveDay.getDate()}-03`;
+    const leaveDate = getLeaveData(nextYear);
 
     await test.step('1. Open the Assign Leave page', async () => {
         await assignLeavePage.goto();
     });
 
-    await test.step('2. Fill in the leave details', async () => {
+    await test.step(`2. Fill in the leave details for ${leaveDate}`, async () => {
         await assignLeavePage.fillLeave(employee.firstName, 'CAN - Vacation', leaveDate, leaveDate);
     });
 
