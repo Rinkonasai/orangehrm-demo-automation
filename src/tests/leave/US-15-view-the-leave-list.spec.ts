@@ -2,7 +2,7 @@ import { test, expect } from '../../fixtures';
 import { AddEntitlementPage } from '../../pages/AddEntitlementPage';
 import { AssignLeavePage } from '../../pages/AssignLeavePage';
 import { LeaveListPage } from '../../pages/LeaveListPage';
-import { getLeaveData } from '../../utils/leaveDate';
+import { getLeaveDate } from '../../utils/leaveDate';
 
 test.slow();
 
@@ -11,7 +11,7 @@ test('TC05-LEAVE-05_Assigned leave appears in the list', { tag: '@regression' },
     const assignLeavePage = new AssignLeavePage(adminPage);
     const leaveListPage = new LeaveListPage(adminPage);
     const nextYear = new Date().getFullYear() + 1;
-    const leaveDate = getLeaveData (nextYear);
+    const leaveDate = getLeaveDate (nextYear);
 
     await test.step('1. Give the employee 10 days of leave', async () => {
         await addEntitlementPage.goto();

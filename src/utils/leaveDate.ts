@@ -1,4 +1,4 @@
-export function getLeaveData ( year: number): string {
+export function getLeaveDate ( year: number): string {
     const nextYear = new Date().getFullYear() + 1;
     const monthRandomizer = Math.floor(Math.random() * 12) + 0;
     const dayRandomizer = Math.floor(Math.random() * 29) + 1;    

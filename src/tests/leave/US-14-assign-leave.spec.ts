@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures';
 import { AddEntitlementPage } from '../../pages/AddEntitlementPage';
 import { AssignLeavePage } from '../../pages/AssignLeavePage';
-import { getLeaveData } from '../../utils/leaveDate';
+import { getLeaveDate } from '../../utils/leaveDate';
 
 test.slow();
 
@@ -10,7 +10,7 @@ test('TC01-LEAVE-01_Assign leave with enough balance', { tag: ['@smoke', '@regre
     const assignLeavePage = new AssignLeavePage(adminPage);
 
     const nextYear = new Date().getFullYear() + 1;
-    const leaveDate = getLeaveData(nextYear);
+    const leaveDate = getLeaveDate(nextYear);
 
     await test.step('1. Give the employee 10 days of leave', async () => {
         await addEntitlementPage.goto();
@@ -46,7 +46,7 @@ test('TC01-LEAVE-01_Assign leave with enough balance', { tag: ['@smoke', '@regre
 test('TC02-LEAVE-02_Assign leave without enough balance', { tag: ['@regression', '@negative'] }, async ({ adminPage, employee }) => {
     const assignLeavePage = new AssignLeavePage(adminPage);
     const nextYear = new Date().getFullYear() + 1;
-    const leaveDate = getLeaveData(nextYear);
+    const leaveDate = getLeaveDate(nextYear);
 
     await test.step('1. Open the Assign Leave page', async () => {
         await assignLeavePage.goto();
