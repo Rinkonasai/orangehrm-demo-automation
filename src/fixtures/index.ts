@@ -30,7 +30,6 @@ type Fixtures = {
 };
 
 export const test = base.extend<Fixtures>({
-    // A page that is already logged in as Admin
     adminPage: async ({ page }, use) => {
         const loginPage = new LoginPage(page);
 
@@ -40,23 +39,21 @@ export const test = base.extend<Fixtures>({
             await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible();
         });
 
-        await use(page); // the test runs here
+        await use(page);
     },
 
-    // Unique details for an employee that the test will add itself, deleted afterwards
     newEmployee: async ({ adminPage }, use) => {
         const uniqueNumber = String(Date.now());
         const newEmployee = {
             firstName: `QaEmp${uniqueNumber}`,
             lastName: 'Auto',
-            employeeId: `E${uniqueNumber.slice(-9)}`, // the site allows 10 characters at most
+            employeeId: `E${uniqueNumber.slice(-9)}`,
             username: `qaemp${uniqueNumber}`,
             password: 'Passw0rd!123',
         };
 
-        await use(newEmployee); // the test runs here
+        await use(newEmployee);
 
-        // Clean up, also when the test failed. The employee may already be gone if the test deleted it.
         const employeeListPage = new EmployeeListPage(adminPage);
         const row = employeeListPage.row(newEmployee.employeeId);
         await test.step('Clean up: delete the employee if it still exists', async () => {
@@ -70,7 +67,6 @@ export const test = base.extend<Fixtures>({
         });
     },
 
-    // An employee that already exists. The test starts on their Personal Details page.
     employee: async ({ adminPage, newEmployee }, use) => {
         const addEmployeePage = new AddEmployeePage(adminPage);
 
@@ -84,7 +80,6 @@ export const test = base.extend<Fixtures>({
         await use(newEmployee);
     },
 
-    // The same, but the employee can also log in with their username and password
     employeeWithLogin: async ({ adminPage, newEmployee }, use) => {
         const addEmployeePage = new AddEmployeePage(adminPage);
 
@@ -104,7 +99,6 @@ export const test = base.extend<Fixtures>({
         await use(newEmployee);
     },
 
-    // Unique details for a candidate that the test will add itself, deleted afterwards
     newCandidate: async ({ adminPage }, use) => {
         const newCandidate = {
             firstName: `QaCan${Date.now()}`,
@@ -112,9 +106,8 @@ export const test = base.extend<Fixtures>({
             email: 'qa.auto@example.com',
         };
 
-        await use(newCandidate); // the test runs here
+        await use(newCandidate);
 
-        // Clean up, also when the test failed. The name field only suggests candidates that still exist.
         const candidatesPage = new CandidatesPage(adminPage);
         const suggestion = adminPage.getByRole('option', { name: newCandidate.firstName });
         const noSuggestion = adminPage.getByRole('option', { name: 'No Records Found' });
@@ -129,7 +122,6 @@ export const test = base.extend<Fixtures>({
         });
     },
 
-    // A candidate that already exists. The test starts on their Application page.
     candidate: async ({ adminPage, newCandidate }, use) => {
         const addCandidatePage = new AddCandidatePage(adminPage);
 

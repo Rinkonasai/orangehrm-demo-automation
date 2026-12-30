@@ -2,7 +2,7 @@ import { test, expect } from '../../fixtures';
 import { AddCandidatePage } from '../../pages/AddCandidatePage';
 import { CandidatesPage } from '../../pages/CandidatesPage';
 
-test.slow(); // more time for every test in this file, including the fixtures
+test.slow();
 
 test('TC01-REC-01_Add a candidate', { tag: '@regression' }, async ({ adminPage, newCandidate }) => {
     const addCandidatePage = new AddCandidatePage(adminPage);

@@ -1,6 +1,6 @@
 import { test, expect } from '../../fixtures';
 
-test.slow(); // more time for every test in this file, including the fixtures
+test.slow();
 
 test('TC01-DASH-01_Dashboard widgets load', { tag: '@regression' }, async ({ adminPage }) => {
     await test.step('1. Check that the "Time at Work" widget is shown', async () => {

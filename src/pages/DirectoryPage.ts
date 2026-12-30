@@ -18,7 +18,6 @@ export class DirectoryPage {
 
     async goto() {
         await this.page.goto('/web/index.php/directory/viewDirectory');
-        // Searching before the full list has loaded would lose the search results
         await expect(this.recordsFound).toBeVisible();
     }
 

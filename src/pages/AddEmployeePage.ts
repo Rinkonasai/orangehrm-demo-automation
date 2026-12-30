@@ -24,7 +24,6 @@ export class AddEmployeePage {
 
     async goto() {
         await this.page.goto('/web/index.php/pim/addEmployee');
-        // The site fills in an Employee Id after the page appears and would overwrite ours
         await expect(this.employeeId.input).not.toHaveValue('');
     }
 
@@ -42,7 +41,6 @@ export class AddEmployeePage {
         await this.saveButton.click();
     }
 
-    // The "Required" message under one name box, e.g. nameRequiredMessage('First Name')
     nameRequiredMessage(placeholder: string): Locator {
         return this.page
             .locator('.oxd-input-group')

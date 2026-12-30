@@ -1,4 +1,3 @@
-// Reads a value from .env, and says which one is missing instead of failing later at login
 function readEnv(name: string): string {
     const value = process.env[name];
     if (!value) {

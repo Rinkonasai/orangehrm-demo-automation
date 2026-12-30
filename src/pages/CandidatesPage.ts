@@ -19,7 +19,6 @@ export class CandidatesPage {
 
     async goto() {
         await this.page.goto('/web/index.php/recruitment/viewCandidates');
-        // Searching before the full list has loaded would lose the search results
         await expect(this.recordsFound).toBeVisible();
     }
 

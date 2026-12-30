@@ -3,10 +3,9 @@ import { SideMenu } from '../../components/SideMenu';
 import { ContactDetailsPage } from '../../pages/ContactDetailsPage';
 import { LoginPage } from '../../pages/LoginPage';
 
-test.slow(); // more time for every test in this file, including the fixtures
+test.slow();
 
 test('TC01-MYINFO-01_Update contact details', { tag: '@regression' }, async ({ employeeWithLogin, browser }) => {
-    // The new employee uses a separate browser session
     const employeeContext = await browser.newContext();
     const employeePage = await employeeContext.newPage();
     const employeeLoginPage = new LoginPage(employeePage);
@@ -54,7 +53,6 @@ test('TC01-MYINFO-01_Update contact details', { tag: '@regression' }, async ({ e
 });
 
 test('TC02-MYINFO-02_Work email must be valid', { tag: ['@regression', '@negative'] }, async ({ employeeWithLogin, browser }) => {
-    // The new employee uses a separate browser session
     const employeeContext = await browser.newContext();
     const employeePage = await employeeContext.newPage();
     const employeeLoginPage = new LoginPage(employeePage);

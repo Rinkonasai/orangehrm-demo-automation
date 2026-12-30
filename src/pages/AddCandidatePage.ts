@@ -20,14 +20,12 @@ export class AddCandidatePage {
         await this.page.goto('/web/index.php/recruitment/addCandidate');
     }
 
-    // Doesn't click Save, so a test can attach a CV first
     async fillCandidate(firstName: string, lastName: string, email: string) {
         await this.firstNameInput.fill(firstName);
         await this.lastNameInput.fill(lastName);
         await this.email.fill(email);
     }
 
-    // The "Required" message under one name box, e.g. nameRequiredMessage('First Name')
     nameRequiredMessage(placeholder: string): Locator {
         return this.page
             .locator('.oxd-input-group')

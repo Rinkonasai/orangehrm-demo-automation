@@ -3,7 +3,7 @@ import { FormField } from '../../components/FormField';
 import { EmployeeListPage } from '../../pages/EmployeeListPage';
 import { PersonalDetailsPage } from '../../pages/PersonalDetailsPage';
 
-test.slow(); // more time for every test in this file, including the fixtures
+test.slow();
 
 test('TC09-PIM-09_Edit personal details', { tag: '@regression' }, async ({ adminPage, employee }) => {
     const personalDetailsPage = new PersonalDetailsPage(adminPage);
@@ -44,13 +44,13 @@ test('TC10-PIM-10_Edit job details', { tag: '@regression' }, async ({ adminPage,
     await test.step('1. Open the Job tab', async () => {
         const jobDetails = adminPage.waitForResponse(/job-details/);
         await personalDetailsPage.jobLink.click();
-        await jobDetails; // the form is filled from this response, so choosing earlier would be lost
+        await jobDetails;
         await expect(adminPage.locator('.oxd-form-loader')).toBeHidden();
     });
 
     const jobTitle = await test.step('2. Choose a job title', async () => {
         await jobTitleField.group.locator('.oxd-select-text').click();
-        const title = await adminPage.getByRole('option').nth(1).innerText(); // first real job title; the list is shared data
+        const title = await adminPage.getByRole('option').nth(1).innerText();
         await adminPage.getByRole('option').nth(1).click();
         return title;
     });
@@ -90,7 +90,6 @@ test('TC11-PIM-11_Upload a profile picture', { tag: '@regression' }, async ({ ad
     });
 
     await test.step('3. Choose a picture to upload', async () => {
-        // A 1x1 pixel PNG, so its size proves the new picture replaced the default one
         const picture = Buffer.from(
             'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
             'base64',

@@ -3,7 +3,7 @@ import { AddEmployeePage } from '../../pages/AddEmployeePage';
 import { PersonalDetailsPage } from '../../pages/PersonalDetailsPage';
 import { SystemUsersPage } from '../../pages/SystemUsersPage';
 
-test.slow(); // more time for every test in this file, including the fixtures
+test.slow();
 
 test('TC01-PIM-01_Add an employee', { tag: ['@smoke', '@regression'] }, async ({ adminPage, newEmployee }) => {
     const addEmployeePage = new AddEmployeePage(adminPage);

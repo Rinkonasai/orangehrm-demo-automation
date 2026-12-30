@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures';
 import { SystemUsersPage } from '../../pages/SystemUsersPage';
 
-test.slow(); // more time for every test in this file, including the fixtures
+test.slow();
 
 test('TC06-ADM-06_Search by username', { tag: '@regression' }, async ({ adminPage }) => {
     const systemUsersPage = new SystemUsersPage(adminPage);
@@ -13,7 +13,7 @@ test('TC06-ADM-06_Search by username', { tag: '@regression' }, async ({ adminPag
     await test.step('2. Search by the username "Admin"', async () => {
         const response = adminPage.waitForResponse(/api\/v2\/admin\/users\?/);
         await systemUsersPage.searchByUsername('Admin');
-        await response; // checking earlier would read the unfiltered list
+        await response;
     });
 
     await test.step('3. Check that every result contains "Admin"', async () => {
@@ -40,7 +40,7 @@ test('TC07-ADM-07_Search by user role', { tag: '@regression' }, async ({ adminPa
     await test.step('3. Click Search', async () => {
         const response = adminPage.waitForResponse(/api\/v2\/admin\/users\?/);
         await systemUsersPage.searchButton.click();
-        await response; // checking earlier would read the unfiltered list
+        await response;
     });
 
     await test.step('4. Check that every result has the role "Admin"', async () => {

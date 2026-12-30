@@ -1,7 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { FormField } from '../components/FormField';
 
-// Dates use the demo's format: yyyy-dd-mm
 export class AssignLeavePage {
     readonly employeeName: FormField;
     readonly leaveType: FormField;
@@ -28,13 +27,11 @@ export class AssignLeavePage {
     async fillDates(from: string, to: string) {
         await this.fromDate.fill(from);
         await this.fromDate.input.press('Tab');
-        // The site copies From Date into To Date, so wait for that before typing over it
         await expect(this.toDate.input).toHaveValue(from);
         await this.toDate.fill(to);
         await this.toDate.input.press('Tab');
     }
 
-    // Fills the form without clicking Assign, so a test can check the balance first
     async fillLeave(employeeName: string, leaveType: string, from: string, to: string) {
         await this.employeeName.pickSuggestion(employeeName);
         await this.leaveType.select(leaveType);

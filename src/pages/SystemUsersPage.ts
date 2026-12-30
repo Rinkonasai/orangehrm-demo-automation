@@ -17,7 +17,7 @@ export class SystemUsersPage {
         this.userRole = new FormField(page, 'User Role');
         this.searchButton = page.getByRole('button', { name: 'Search' });
         this.resetButton = page.getByRole('button', { name: 'Reset' });
-        this.rows = page.getByRole('row').filter({ has: page.getByRole('cell') }); // leaves out the header row
+        this.rows = page.getByRole('row').filter({ has: page.getByRole('cell') });
         this.recordsFound = page.getByText(/\(\d+\) Records? Found/);
         this.noRecordsFound = page.locator('.orangehrm-paper-container').getByText('No Records Found');
         this.confirmDialog = new ConfirmDialog(page);
@@ -25,7 +25,6 @@ export class SystemUsersPage {
 
     async goto() {
         await this.page.goto('/web/index.php/admin/viewSystemUsers');
-        // Searching before the full list has loaded would lose the search results
         await expect(this.recordsFound).toBeVisible();
     }
 
@@ -38,7 +37,6 @@ export class SystemUsersPage {
         await this.row(username).locator('.bi-pencil-fill').click();
     }
 
-    // Opens the pop-up only, so a test can choose confirmDialog.confirm() or confirmDialog.cancel()
     async openDelete(username: string) {
         await this.row(username).locator('.bi-trash').click();
     }

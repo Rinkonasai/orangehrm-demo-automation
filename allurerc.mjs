@@ -6,7 +6,6 @@ export default defineConfig({
     plugins: {
         awesome: {
             options: {
-                // One index.html that opens with a double-click, also when downloaded from GitHub
                 singleFile: true,
             },
         },

@@ -147,8 +147,3 @@ The demo is public, so other people use the same site and data at the same time.
 ## Continuous integration
 
 The [GitHub Actions workflow](.github/workflows/playwright.yml) runs on every push and pull request to `main` or `master`. It checks the types first, then runs the tests and saves the Allure report. Download `allure-report` under **Artifacts** on the page of the run. It needs two repository secrets: `ADMIN_USERNAME` and `ADMIN_PASSWORD`.
-
-## Next steps
-
-- API tests, in a separate project
-- Smoke tests in a second browser

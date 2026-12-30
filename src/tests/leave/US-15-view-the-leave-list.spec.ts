@@ -3,7 +3,7 @@ import { AddEntitlementPage } from '../../pages/AddEntitlementPage';
 import { AssignLeavePage } from '../../pages/AssignLeavePage';
 import { LeaveListPage } from '../../pages/LeaveListPage';
 
-test.slow(); // more time for every test in this file, including the fixtures
+test.slow();
 
 test('TC05-LEAVE-05_Assigned leave appears in the list', { tag: '@regression' }, async ({ adminPage, employee }) => {
     const addEntitlementPage = new AddEntitlementPage(adminPage);
@@ -11,8 +11,8 @@ test('TC05-LEAVE-05_Assigned leave appears in the list', { tag: '@regression' },
     const leaveListPage = new LeaveListPage(adminPage);
     const nextYear = new Date().getFullYear() + 1;
     const leaveDay = new Date(nextYear, 2, 1);
-    while (leaveDay.getDay() !== 3) leaveDay.setDate(leaveDay.getDate() + 1); // first Wednesday of March, so always a working day
-    const leaveDate = `${nextYear}-0${leaveDay.getDate()}-03`; // the demo uses yyyy-dd-mm
+    while (leaveDay.getDay() !== 3) leaveDay.setDate(leaveDay.getDate() + 1);
+    const leaveDate = `${nextYear}-0${leaveDay.getDate()}-03`;
 
     await test.step('1. Give the employee 10 days of leave', async () => {
         await addEntitlementPage.goto();
@@ -69,7 +69,6 @@ test('TC06-LEAVE-06_Filter by status', { tag: '@regression' }, async ({ adminPag
     });
 
     await test.step('2. Check that the status filter is "Pending Approval"', async () => {
-        // "Pending Approval" is the filter's default status
         await expect(leaveListPage.status.group).toContainText('Pending Approval');
     });
 

@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures';
 import { EmployeeListPage } from '../../pages/EmployeeListPage';
 
-test.slow(); // more time for every test in this file, including the fixtures
+test.slow();
 
 test('TC06-PIM-06_Search by employee name', { tag: ['@smoke', '@regression'] }, async ({ adminPage, employee }) => {
     const employeeListPage = new EmployeeListPage(adminPage);

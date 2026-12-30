@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures';
 import { DirectoryPage } from '../../pages/DirectoryPage';
 
-test.slow(); // more time for every test in this file, including the fixtures
+test.slow();
 
 test('TC01-DIR-01_Search the directory by name', { tag: '@regression' }, async ({ adminPage, employee }) => {
     const directoryPage = new DirectoryPage(adminPage);

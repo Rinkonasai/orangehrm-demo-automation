@@ -1,6 +1,5 @@
 import { type Locator, type Page } from '@playwright/test';
 
-// The "Are you Sure?" pop-up shown before anything is deleted
 export class ConfirmDialog {
     readonly dialog: Locator;
     readonly confirmButton: Locator;

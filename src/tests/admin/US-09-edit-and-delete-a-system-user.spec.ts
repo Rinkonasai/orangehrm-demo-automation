@@ -2,7 +2,7 @@ import { test, expect } from '../../fixtures';
 import { AddUserPage } from '../../pages/AddUserPage';
 import { SystemUsersPage } from '../../pages/SystemUsersPage';
 
-test.slow(); // more time for every test in this file, including the fixtures
+test.slow();
 
 test('TC10-ADM-10_Edit a user status', { tag: '@regression' }, async ({ adminPage, employeeWithLogin }) => {
     const addUserPage = new AddUserPage(adminPage);
@@ -18,7 +18,6 @@ test('TC10-ADM-10_Edit a user status', { tag: '@regression' }, async ({ adminPag
 
     await test.step('3. Open the user for editing', async () => {
         await systemUsersPage.openEdit(employeeWithLogin.username);
-        // The Edit User form has the same fields as Add User
         await expect(addUserPage.username.input).toHaveValue(employeeWithLogin.username);
     });
 

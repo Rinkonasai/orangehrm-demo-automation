@@ -2,7 +2,7 @@ import { test, expect } from '../../fixtures';
 import { AddUserPage } from '../../pages/AddUserPage';
 import { SystemUsersPage } from '../../pages/SystemUsersPage';
 
-test.slow(); // more time for every test in this file, including the fixtures
+test.slow();
 
 test('TC01-ADM-01_Add a system user', { tag: ['@smoke', '@regression'] }, async ({ adminPage, employee }) => {
     const addUserPage = new AddUserPage(adminPage);

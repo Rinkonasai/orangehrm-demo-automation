@@ -2,15 +2,15 @@ import { test, expect } from '../../fixtures';
 import { AddEntitlementPage } from '../../pages/AddEntitlementPage';
 import { AssignLeavePage } from '../../pages/AssignLeavePage';
 
-test.slow(); // more time for every test in this file, including the fixtures
+test.slow();
 
 test('TC01-LEAVE-01_Assign leave with enough balance', { tag: ['@smoke', '@regression'] }, async ({ adminPage, employee }) => {
     const addEntitlementPage = new AddEntitlementPage(adminPage);
     const assignLeavePage = new AssignLeavePage(adminPage);
     const nextYear = new Date().getFullYear() + 1;
     const leaveDay = new Date(nextYear, 2, 1);
-    while (leaveDay.getDay() !== 3) leaveDay.setDate(leaveDay.getDate() + 1); // first Wednesday of March, so always a working day
-    const leaveDate = `${nextYear}-0${leaveDay.getDate()}-03`; // the demo uses yyyy-dd-mm
+    while (leaveDay.getDay() !== 3) leaveDay.setDate(leaveDay.getDate() + 1);
+    const leaveDate = `${nextYear}-0${leaveDay.getDate()}-03`;
 
     await test.step('1. Give the employee 10 days of leave', async () => {
         await addEntitlementPage.goto();
@@ -47,8 +47,8 @@ test('TC02-LEAVE-02_Assign leave without enough balance', { tag: ['@regression',
     const assignLeavePage = new AssignLeavePage(adminPage);
     const nextYear = new Date().getFullYear() + 1;
     const leaveDay = new Date(nextYear, 2, 1);
-    while (leaveDay.getDay() !== 3) leaveDay.setDate(leaveDay.getDate() + 1); // first Wednesday of March, so always a working day
-    const leaveDate = `${nextYear}-0${leaveDay.getDate()}-03`; // the demo uses yyyy-dd-mm
+    while (leaveDay.getDay() !== 3) leaveDay.setDate(leaveDay.getDate() + 1);
+    const leaveDate = `${nextYear}-0${leaveDay.getDate()}-03`;
 
     await test.step('1. Open the Assign Leave page', async () => {
         await assignLeavePage.goto();
@@ -103,7 +103,7 @@ test('TC04-LEAVE-04_To Date before From Date', { tag: ['@regression', '@negative
     });
 
     await test.step('2. Enter a To Date before the From Date', async () => {
-        await assignLeavePage.fillDates(`${nextYear}-20-07`, `${nextYear}-15-07`); // the demo uses yyyy-dd-mm
+        await assignLeavePage.fillDates(`${nextYear}-20-07`, `${nextYear}-15-07`);
     });
 
     await test.step('3. Check that the date error is shown under To Date', async () => {

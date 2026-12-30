@@ -14,7 +14,7 @@ export class LoginPage {
         this.passwordInput = page.getByRole('textbox', { name: 'Password' });
         this.loginButton = page.getByRole('button', { name: 'Login' });
         this.errorAlert = page.getByRole('alert');
-        this.forgotPasswordText = page.getByText('Forgot your password?'); // plain text, not a link
+        this.forgotPasswordText = page.getByText('Forgot your password?');
     }
 
     async goto() {
@@ -27,7 +27,6 @@ export class LoginPage {
         await this.loginButton.click();
     }
 
-    // The "Required" message under one field, e.g. requiredMessage('Password')
     requiredMessage(fieldLabel: string): Locator {
         return this.page.locator('.oxd-input-group').filter({ hasText: fieldLabel }).getByText('Required');
     }

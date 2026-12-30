@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures';
 import { SideMenu } from '../../components/SideMenu';
 
-test.slow(); // more time for every test in this file, including the fixtures
+test.slow();
 
 test('TC01-NAV-01_Side menu opens each module', { tag: ['@smoke', '@regression'] }, async ({ adminPage }) => {
     const sideMenu = new SideMenu(adminPage);
@@ -33,7 +33,7 @@ test('TC01-NAV-01_Side menu opens each module', { tag: ['@smoke', '@regression']
     await test.step('5. Open My Info from the side menu', async () => {
         await sideMenu.open('My Info');
         await expect(adminPage).toHaveURL(/viewPersonalDetails/);
-        await expect(adminPage.getByRole('banner').getByRole('heading', { name: 'PIM' })).toBeVisible(); // My Info belongs to the PIM module
+        await expect(adminPage.getByRole('banner').getByRole('heading', { name: 'PIM' })).toBeVisible();
     });
 
     await test.step('6. Open Directory from the side menu', async () => {
