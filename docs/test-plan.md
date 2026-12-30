@@ -5,11 +5,11 @@
 | **Application under test** | OrangeHRM Open Source demo: https://opensource-demo.orangehrmlive.com |
 | **Version observed** | OrangeHRM OS 5.9.1 |
 | **Test level** | UI (end-to-end, browser) |
-| **Prepared by** | Manual QA |
-| **Automated by** | QA Automation |
-| **Version** | 1.1, 2026-12-24 |
+| **Prepared by** | John Remmon G. Castor |
+| **Automation** | Playwright with TypeScript; all 58 test cases are automated |
+| **Version** | 1.2, 2026-12-31 |
 
-> **About expected results.** Version 1.1 was checked against the running demo while the cases were automated, and the exact messages below come from the real pages.
+> **About expected results.** The cases were checked against the running demo while they were automated, and the exact messages below come from the real pages. Version 1.2 updates the process: test data, cleanup, execution and reporting.
 
 ---
 
@@ -30,7 +30,7 @@ UI behaviour of OrangeHRM, organised into modules by user story:
 | 8 | Directory | US-18 Find a colleague |
 
 ### Out of scope (for this phase)
-- API testing (planned as a separate phase and document)
+- API testing (planned as a separate project)
 - Modules not listed above: Time, Performance, Claim, Buzz, Maintenance
 - Email delivery (for example password-reset emails)
 - Performance, load, security, and cross-browser visual comparison
@@ -44,15 +44,17 @@ The demo is **public and shared**: everyone uses the same Admin account and the 
 
 1. **Never change or delete the Admin account** (its password, role or status). Every other user of the demo depends on it.
 2. **Only edit or delete records the test created itself.** Never touch existing employees, users or candidates.
-3. **Give every created record a unique name**, for example `QA Auto 1734567890`, so tests can find their own data and never collide.
-4. **Clean up** records the test created, in the same test or in an `afterEach`.
-5. **Never depend on existing data** (a specific employee or user) except the Admin login itself. The demo resets periodically, and other people change data constantly.
+3. **Give every created record a unique name**, for example `QaEmp1734567890123`, so tests can find their own data and never collide.
+4. **Clean up** every record the test created. The fixtures do this after each test, even when the test fails.
+5. **Never depend on existing records** (a specific employee or user) except the Admin login itself. Some tests do use the demo's own options, such as the leave type "CAN - Vacation". The demo resets periodically, and other people change data constantly.
 
 ---
 
 ## 3. Conventions
 
 **Test case ID:** `TC-<MODULE>-<NN>`, for example `TC-AUTH-01`.
+
+**Automated tests:** one folder per module and one file per user story, for example `src/tests/authentication/US-01-login.spec.ts`. The test title contains the module and number of the test case, so `TC-AUTH-01` is `TC01-AUTH-01_Login with valid credentials`. Each test is split into numbered steps.
 
 **Priority**
 - **P1 (critical):** core business flow; a failure blocks release
@@ -76,11 +78,13 @@ The demo is **public and shared**: everyone uses the same Admin account and the 
 
 | Data | Approach |
 |---|---|
-| Admin login | The credentials printed on the demo's login page. Keep them in an **env file** (for example `.env`), not in test code, and don't commit real credentials anywhere. |
-| Employees, users, candidates | Create them **in the test**, with a **unique suffix** (timestamp or Faker), and delete them at the end. |
-| System user passwords | Generate a password that meets OrangeHRM's strength rules (letters, numbers, a symbol, at least 8 characters). |
-| Dates | Use the date format shown in the field's placeholder: `yyyy-dd-mm` on this demo, not `yyyy-mm-dd`. |
-| Files (attachments, CV, profile photo) | Small sample files kept in the repo, for example `test-data/files/sample.pdf`. |
+| Admin login | Read from `ADMIN_USERNAME` and `ADMIN_PASSWORD`: from a `.env` file on a local machine (not committed), and from repository secrets on GitHub. |
+| Employees and candidates | Created by **fixtures** before the test, with a timestamp in the name to make it unique, and deleted by the same fixtures afterwards. |
+| System users | Created in the test and linked to an employee from a fixture. |
+| Passwords for new users | A fixed test password that meets OrangeHRM's strength rules (letters, numbers, a symbol, at least 8 characters). |
+| Leave dates | A **random working day next year**, from `getLeaveDate()` in `src/utils/leaveDate.ts`. The date is part of the step name, so the report shows which one was used. TC-LEAVE-04 uses fixed dates. |
+| Date format | `yyyy-dd-mm`, as shown in the field's placeholder on this demo, not `yyyy-mm-dd`. |
+| Files (CV, profile picture) | Small files created in the test itself, so no sample files are kept in the repo. |
 
 ---
 
@@ -90,9 +94,10 @@ The demo is **public and shared**: everyone uses the same Admin account and the 
 |---|---|---|
 | Shared demo: other people change or delete data | A test that relies on existing data fails at random | Rules of engagement (section 2): create your own data |
 | Demo resets periodically | Records disappear between runs | Never rely on data from an earlier run |
-| Slow responses on the public demo | Timeouts | Sensible timeouts, retries on CI, never fixed waits |
+| Slow responses on the public demo | Tests time out | `test.slow()` gives each test more time, failed tests are retried up to twice on GitHub, and tests run one at a time. Never fixed waits |
+| A random leave date falls on a holiday set in the demo | Assigning leave fails without a real bug | Check the date in the step name, then rerun the test |
 | **Toasts disappear after a few seconds** | Assertion misses the message | Assert the toast straight after the action; web-first assertions retry while it's visible |
-| **Labels aren't linked to inputs** (no `for`/`id`) | `getByLabel` doesn't work | Find the input group by its label text, then the input inside it |
+| **Labels aren't linked to inputs** (no `for`/`id`) | `getByLabel` doesn't work | Find the input group by its label text, then the input inside it (the `FormField` component) |
 | **Dropdowns are custom `<div>`s**, not `<select>` | `selectOption()` doesn't work | Click the dropdown open, then click the option (role `option` / `listbox`) |
 | **Autocomplete fields** (for example Employee Name) | Typing alone doesn't select a value; suggestions load asynchronously | Type, wait for the suggestion list, then click the matching suggestion |
 | **Lists and forms load after the page appears** | A late response overwrites a filtered list or clears typed values | Wait for "Records Found", or for the form's data response, before searching or typing |
@@ -271,7 +276,7 @@ The demo is **public and shared**: everyone uses the same Admin account and the 
 
 | ID | Title | Preconditions | Steps | Expected result | Priority | Tags |
 |---|---|---|---|---|---|---|
-| TC-LEAVE-01 | Assign leave with enough balance | An employee created by this test has a leave entitlement for the chosen leave type (add one under **Leave** → **Entitlements** → **Add Entitlements**) | 1. **Leave** → **Assign Leave**<br>2. Pick the employee from the suggestions<br>3. Choose the leave type, a future From Date and To Date<br>4. Click **Assign** | Success toast is shown | P1 | @smoke @regression |
+| TC-LEAVE-01 | Assign leave with enough balance | An employee created by this test has a leave entitlement for the chosen leave type (add one under **Leave** → **Entitlements** → **Add Entitlements**) | 1. **Leave** → **Assign Leave**<br>2. Pick the employee from the suggestions<br>3. Choose the leave type, and use the same random working day next year as From Date and To Date<br>4. Click **Assign** | The leave balance shows 10 days before assigning; success toast is shown | P1 | @smoke @regression |
 | TC-LEAVE-02 | Assign leave without enough balance | An employee created by this test, with no entitlement | 1. Fill in Assign Leave as above<br>2. Click **Assign** | A dialog says "Employee does not have sufficient leave balance for leave request" and offers Cancel and Ok | P2 | @regression @negative |
 | TC-LEAVE-03 | Required fields when assigning leave | On Assign Leave | 1. Click **Assign** without filling anything | "Required" is shown under each required field | P2 | @regression @negative |
 | TC-LEAVE-04 | To Date before From Date | On Assign Leave | 1. Set a To Date earlier than From Date | "To date should be after from date" is shown under To Date | P3 | @regression @negative |
@@ -281,8 +286,8 @@ The demo is **public and shared**: everyone uses the same Admin account and the 
 
 | ID | Title | Preconditions | Steps | Expected result | Priority | Tags |
 |---|---|---|---|---|---|---|
-| TC-LEAVE-05 | Assigned leave appears in the list | TC-LEAVE-01 done for an employee created by this test | 1. **Leave** → **Leave List**<br>2. Set the date range to include the assigned leave and filter by the employee<br>3. Click **Search** | The assigned leave is listed with the correct dates and status "Scheduled" | P2 | @regression |
-| TC-LEAVE-06 | Filter by status | On Leave List | 1. Choose one status, for example "Pending Approval"<br>2. Click **Search** | Every listed request has that status, or "No Records Found" is shown | P3 | @regression |
+| TC-LEAVE-05 | Assigned leave appears in the list | An employee created by this test has leave assigned on a random working day next year, as in TC-LEAVE-01 | 1. **Leave** → **Leave List**<br>2. Set the date range to include the assigned leave and filter by the employee<br>3. Click **Search** | The assigned leave is listed with the correct dates and status "Scheduled" | P2 | @regression |
+| TC-LEAVE-06 | Filter by status | On Leave List | 1. Keep the default status "Pending Approval"<br>2. Click **Search** | Every listed request has that status, or "No Records Found" is shown | P3 | @regression |
 
 ---
 
@@ -341,10 +346,22 @@ The demo is **public and shared**: everyone uses the same Admin account and the 
 
 **Smoke suite (8):** TC-AUTH-01, TC-AUTH-07, TC-AUTH-13, TC-NAV-01, TC-ADM-01, TC-PIM-01, TC-PIM-06, TC-LEAVE-01
 
-### Suggested automation order
-1. **Authentication:** login page object, positive and negative logins, logout, redirect checks. Short and focused, so it's the best place to start.
-2. **Dashboard and navigation:** your first logged-in tests; a good point to introduce reusing the login session (`storageState`).
-3. **PIM:** create, search, edit and delete employees. This is where the input-group locator pattern, toasts and cleanup come in.
-4. **Admin:** custom dropdowns and autocomplete fields. Reuses PIM to create the employee a user is linked to.
-5. **Leave:** date fields and multi-step setup (entitlement first).
-6. **Recruitment, My Info, Directory:** file uploads and the remaining patterns.
+---
+
+## 8. Test execution and reporting
+
+| | |
+|---|---|
+| **Browser** | Chromium |
+| **Order** | One test at a time, to keep the load on the shared demo low |
+| **On a local machine** | `npm test` runs everything; `npm run test:smoke` and `npm run test:negative` run one tag; `npm test US-14` runs one user story |
+| **On GitHub** | GitHub Actions checks the types and runs all tests on every push and pull request to `main` |
+| **Retries** | None on a local machine, up to two on GitHub |
+| **Report** | Allure 3, grouped by module and user story. On GitHub it can be downloaded from the run as `allure-report` |
+| **Evidence for failed tests** | The failed step, the error, a screenshot and a Playwright trace |
+
+**When a test fails**
+1. Open the Allure report and find the step that failed.
+2. Check the screenshot and trace to see what the page showed.
+3. Rerun the failed tests with `npm run test:failed`. If a test passes now, the demo was probably slow or its data changed.
+4. If it fails again, repeat the steps by hand to decide whether it is a bug in OrangeHRM or a problem in the test.
